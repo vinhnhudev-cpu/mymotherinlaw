@@ -1,0 +1,453 @@
+{
+  "market_data": {
+    "indices": {
+      "ASX 200": {
+        "symbol": "^AXJO",
+        "price": 8145.2,
+        "change_pct": 0.41
+      },
+      "S&P 500": {
+        "symbol": "^GSPC",
+        "price": 5308.4,
+        "change_pct": -0.18
+      },
+      "NASDAQ": {
+        "symbol": "^IXIC",
+        "price": 16920.8,
+        "change_pct": 0.35
+      },
+      "Dow Jones": {
+        "symbol": "^DJI",
+        "price": 39411.6,
+        "change_pct": -0.22
+      },
+      "FTSE 100": {
+        "symbol": "^FTSE",
+        "price": 8286.7,
+        "change_pct": 0.15
+      },
+      "DAX": {
+        "symbol": "^GDAXI",
+        "price": 18772.5,
+        "change_pct": 0.58
+      },
+      "Nikkei 225": {
+        "symbol": "^N225",
+        "price": 38646.1,
+        "change_pct": -0.54
+      },
+      "Hang Seng": {
+        "symbol": "^HSI",
+        "price": 18207.9,
+        "change_pct": 1.2
+      },
+      "Shanghai Comp": {
+        "symbol": "000001.SS",
+        "price": 3094.5,
+        "change_pct": 0.33
+      },
+      "ASX Small Ords": {
+        "symbol": "^AXSO",
+        "price": 3021.8,
+        "change_pct": 0.62
+      }
+    },
+    "commodities": {
+      "Gold": {
+        "symbol": "GC=F",
+        "price": 2378.4,
+        "change_pct": 0.72
+      },
+      "Silver": {
+        "symbol": "SI=F",
+        "price": 29.84,
+        "change_pct": 1.1
+      },
+      "Crude Oil WTI": {
+        "symbol": "CL=F",
+        "price": 79.36,
+        "change_pct": -0.92
+      },
+      "Brent Oil": {
+        "symbol": "BZ=F",
+        "price": 83.12,
+        "change_pct": -0.85
+      },
+      "Natural Gas": {
+        "symbol": "NG=F",
+        "price": 2.48,
+        "change_pct": -1.2
+      },
+      "Copper": {
+        "symbol": "HG=F",
+        "price": 4.62,
+        "change_pct": 0.43
+      },
+      "Iron Ore": {
+        "symbol": "TIO=F",
+        "price": 104.5,
+        "change_pct": 1.85
+      },
+      "Wheat": {
+        "symbol": "ZW=F",
+        "price": 572.0,
+        "change_pct": -0.35
+      },
+      "Lithium ETF": {
+        "symbol": "LIT",
+        "price": 37.8,
+        "change_pct": 2.1
+      }
+    },
+    "fx": {
+      "AUD/USD": {
+        "symbol": "AUDUSD=X",
+        "price": 0.6512,
+        "change_pct": 0.14
+      },
+      "AUD/JPY": {
+        "symbol": "AUDJPY=X",
+        "price": 99.84,
+        "change_pct": 0.08
+      },
+      "AUD/EUR": {
+        "symbol": "AUDEUR=X",
+        "price": 0.5978,
+        "change_pct": 0.22
+      },
+      "AUD/CNY": {
+        "symbol": "AUDCNY=X",
+        "price": 4.724,
+        "change_pct": 0.18
+      },
+      "USD/JPY": {
+        "symbol": "USDJPY=X",
+        "price": 153.3,
+        "change_pct": -0.06
+      },
+      "EUR/USD": {
+        "symbol": "EURUSD=X",
+        "price": 1.0895,
+        "change_pct": -0.08
+      },
+      "DXY (USD Index)": {
+        "symbol": "DX-Y.NYB",
+        "price": 104.28,
+        "change_pct": -0.12
+      }
+    },
+    "bonds": {
+      "US 10Y Yield": {
+        "symbol": "^TNX",
+        "price": 4.421,
+        "change_pct": 0.03
+      },
+      "US 2Y Yield": {
+        "symbol": "^IRX",
+        "price": 4.882,
+        "change_pct": -0.01
+      },
+      "AU 10Y Yield": {
+        "symbol": "^ATBA10Y",
+        "price": 4.38,
+        "change_pct": 0.05
+      },
+      "US 30Y Yield": {
+        "symbol": "^TYX",
+        "price": 4.58,
+        "change_pct": 0.02
+      }
+    },
+    "crypto": {
+      "Bitcoin": {
+        "symbol": "BTC-USD",
+        "price": 67840.0,
+        "change_pct": 1.42
+      },
+      "Ethereum": {
+        "symbol": "ETH-USD",
+        "price": 3512.0,
+        "change_pct": 0.88
+      },
+      "Solana": {
+        "symbol": "SOL-USD",
+        "price": 168.4,
+        "change_pct": 2.15
+      }
+    },
+    "asx": {
+      "CBA": {
+        "symbol": "CBA.AX",
+        "price": 121.8,
+        "change_pct": 0.33
+      },
+      "WBC": {
+        "symbol": "WBC.AX",
+        "price": 29.42,
+        "change_pct": 0.55
+      },
+      "ANZ": {
+        "symbol": "ANZ.AX",
+        "price": 28.76,
+        "change_pct": 0.21
+      },
+      "NAB": {
+        "symbol": "NAB.AX",
+        "price": 36.1,
+        "change_pct": 0.28
+      },
+      "BHP": {
+        "symbol": "BHP.AX",
+        "price": 43.2,
+        "change_pct": 1.62
+      },
+      "RIO": {
+        "symbol": "RIO.AX",
+        "price": 122.4,
+        "change_pct": 1.1
+      },
+      "FMG": {
+        "symbol": "FMG.AX",
+        "price": 19.84,
+        "change_pct": 2.05
+      },
+      "MIN": {
+        "symbol": "MIN.AX",
+        "price": 33.6,
+        "change_pct": 1.78
+      },
+      "WDS": {
+        "symbol": "WDS.AX",
+        "price": 26.32,
+        "change_pct": -0.72
+      },
+      "STO": {
+        "symbol": "STO.AX",
+        "price": 7.8,
+        "change_pct": -0.89
+      },
+      "CSL": {
+        "symbol": "CSL.AX",
+        "price": 298.6,
+        "change_pct": 0.15
+      },
+      "RMD": {
+        "symbol": "RMD.AX",
+        "price": 31.8,
+        "change_pct": -0.44
+      },
+      "WTC": {
+        "symbol": "WTC.AX",
+        "price": 97.2,
+        "change_pct": 0.72
+      },
+      "XRO": {
+        "symbol": "XRO.AX",
+        "price": 148.4,
+        "change_pct": 0.54
+      },
+      "GMG": {
+        "symbol": "GMG.AX",
+        "price": 35.8,
+        "change_pct": 0.28
+      },
+      "SCG": {
+        "symbol": "SCG.AX",
+        "price": 3.32,
+        "change_pct": -0.3
+      },
+      "WOW": {
+        "symbol": "WOW.AX",
+        "price": 32.6,
+        "change_pct": -0.18
+      },
+      "COL": {
+        "symbol": "COL.AX",
+        "price": 17.82,
+        "change_pct": 0.11
+      }
+    },
+    "global": {
+      "NVIDIA": {
+        "symbol": "NVDA",
+        "price": 906.4,
+        "change_pct": 2.12
+      },
+      "Apple": {
+        "symbol": "AAPL",
+        "price": 182.6,
+        "change_pct": -0.44
+      },
+      "Microsoft": {
+        "symbol": "MSFT",
+        "price": 414.2,
+        "change_pct": 0.38
+      },
+      "Meta": {
+        "symbol": "META",
+        "price": 492.8,
+        "change_pct": 0.92
+      },
+      "Amazon": {
+        "symbol": "AMZN",
+        "price": 184.4,
+        "change_pct": -0.22
+      },
+      "Tesla": {
+        "symbol": "TSLA",
+        "price": 174.6,
+        "change_pct": 1.48
+      },
+      "Berkshire": {
+        "symbol": "BRK-B",
+        "price": 403.8,
+        "change_pct": 0.08
+      },
+      "JPMorgan": {
+        "symbol": "JPM",
+        "price": 198.4,
+        "change_pct": -0.15
+      },
+      "TSMC": {
+        "symbol": "TSM",
+        "price": 152.8,
+        "change_pct": 1.02
+      }
+    },
+    "sectors": {
+      "Tech (XLK)": {
+        "symbol": "XLK",
+        "price": 204.6,
+        "change_pct": 0.82
+      },
+      "Financials (XLF)": {
+        "symbol": "XLF",
+        "price": 40.12,
+        "change_pct": -0.1
+      },
+      "Energy (XLE)": {
+        "symbol": "XLE",
+        "price": 90.44,
+        "change_pct": -0.78
+      },
+      "Healthcare (XLV)": {
+        "symbol": "XLV",
+        "price": 140.28,
+        "change_pct": 0.22
+      },
+      "Materials (XLB)": {
+        "symbol": "XLB",
+        "price": 87.6,
+        "change_pct": 1.15
+      },
+      "Industrials (XLI)": {
+        "symbol": "XLI",
+        "price": 120.4,
+        "change_pct": 0.32
+      },
+      "Utilities (XLU)": {
+        "symbol": "XLU",
+        "price": 65.8,
+        "change_pct": -0.44
+      },
+      "Real Estate (XLRE)": {
+        "symbol": "XLRE",
+        "price": 37.2,
+        "change_pct": -0.55
+      },
+      "Consumer Disc (XLY)": {
+        "symbol": "XLY",
+        "price": 178.4,
+        "change_pct": 0.44
+      },
+      "Consumer Stap (XLP)": {
+        "symbol": "XLP",
+        "price": 73.6,
+        "change_pct": -0.08
+      }
+    },
+    "sentiment": {
+      "VIX (Fear Index)": {
+        "symbol": "^VIX",
+        "price": 13.84,
+        "change_pct": -3.2
+      },
+      "AU200 ETF (IOZ)": {
+        "symbol": "IOZ.AX",
+        "price": 32.4,
+        "change_pct": 0.4
+      },
+      "Gold/Silver Ratio": {
+        "symbol": "computed",
+        "price": 79.7,
+        "change_pct": null
+      }
+    }
+  },
+  "insights": {
+    "market_mood": "Risk-on tone: Materials and Tech driving gains while Energy lags on oil weakness.",
+    "vix_comment": "VIX at 13.84 (-3.2%) \u2014 low volatility regime; complacency risk worth monitoring.",
+    "aud_comment": "AUD/USD 0.6512 (+0.14%) \u2014 iron ore strength providing modest support; watch USD index.",
+    "actionable_insights": [
+      {
+        "rank": 1,
+        "action": "Accumulate",
+        "asset": "FMG.AX",
+        "rationale": "Iron ore up 1.85% on fresh China stimulus signals. FMG gains leverage via high-grade exposure and 5.3x operating leverage to ore price. Franking credits add ~30bp yield uplift for Australian residents.",
+        "time_horizon": "1-3 months"
+      },
+      {
+        "rank": 2,
+        "action": "Buy",
+        "asset": "XLK (Tech ETF)",
+        "rationale": "NASDAQ +0.35% led by NVIDIA +2.12% on AI inference demand. Tech sector ETF provides diversified exposure without single-stock concentration risk. AUD weakness amplifies USD-denominated returns.",
+        "time_horizon": "1-2 weeks"
+      },
+      {
+        "rank": 3,
+        "action": "Watch",
+        "asset": "BTC-USD",
+        "rationale": "Bitcoin +1.42% breaking above 67,500 with Solana +2.15% confirming risk-on crypto tone. Watch for sustained hold above 68,000 as next entry trigger before adding exposure.",
+        "time_horizon": "today"
+      },
+      {
+        "rank": 4,
+        "action": "Trim",
+        "asset": "Energy (XLE)",
+        "rationale": "WTI crude -0.92% and Brent -0.85% on demand concerns. XLE and ASX energy names (WDS, STO) face headwinds. Consider trimming to reduce drag on portfolio.",
+        "time_horizon": "1-2 weeks"
+      },
+      {
+        "rank": 5,
+        "action": "Hedge",
+        "asset": "Gold (GC=F)",
+        "rationale": "Gold +0.72% with VIX suppressed \u2014 acting as quiet insurance. If holding >5% equities exposure, a 3-5% gold allocation via GOLD.ASX provides AUD-hedged inflation protection without yield drag.",
+        "time_horizon": "1-3 months"
+      }
+    ],
+    "sectors_to_watch": [
+      {
+        "sector": "Materials",
+        "bias": "Bullish",
+        "reason": "Iron ore and copper both positive; China fiscal support narrative intact."
+      },
+      {
+        "sector": "Energy",
+        "bias": "Bearish",
+        "reason": "Oil down on demand fears; avoid adding to WDS or STO today."
+      },
+      {
+        "sector": "Technology",
+        "bias": "Bullish",
+        "reason": "AI demand cycle intact; NVIDIA and TSMC strength supports global tech."
+      }
+    ],
+    "key_risks": [
+      "US 10Y yield crept up to 4.42% \u2014 any hawkish Fed commentary could reprice equities quickly.",
+      "AUD/USD below 0.66 threshold: further USD strength would compress unhedged global returns by 1-2%.",
+      "Iron ore at 104.50 \u2014 China demand data due this week; a miss could reverse materials gains sharply."
+    ],
+    "australian_focus": "The ASX is outperforming the S&P 500 today, led by miners (BHP +1.62%, FMG +2.05%) on iron ore strength. Banks (CBA, WBC) are up modestly \u2014 ex-dividend season approaches, check franking credit eligibility windows. SMSF investors should note the CGT 50% discount clock for any positions accumulated ~12 months ago."
+  },
+  "timestamp": "2026-05-18T17:13:11.221908+10:00"
+}

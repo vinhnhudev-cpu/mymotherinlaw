@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wealth Builder — Daily Brief</title>
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0d1117;
+      --surface:    #161b22;
+      --surface2:   #21262d;
+      --border:     #30363d;
+      --text:       #e6edf3;
+      --dim:        #8b949e;
+      --muted:      #484f58;
+      --green:      #3fb950;
+      --green-bg:   rgba(63, 185, 80, 0.10);
+      --red:        #f85149;
+      --red-bg:     rgba(248, 81, 73, 0.10);
+      --yellow:     #e3b341;
+      --yellow-bg:  rgba(227, 179, 65, 0.10);
+      --blue:       #58a6ff;
+      --cyan:       #79c0ff;
+      --purple:     #bc8cff;
+      --orange:     #ffa657;
+      --accent:     #1f6feb;
+      --header-h:   62px;
+      --font:       'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      --sans:       -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── Header ────────────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-h);
+      padding: 0 24px;
+      background: rgba(13, 17, 23, 0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { font-size: 22px; }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: var(--dim); margin-top: 1px; }
+
+    .header-right { display: flex; align-items: center; gap: 20px; }
+
+    .conn-badge {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--dim);
+    }
+    .conn-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--muted);
+      transition: background 0.3s;
+    }
+    .conn-dot.live   { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .conn-dot.warn   { background: var(--yellow); }
+    .conn-dot.error  { background: var(--red); }
+    .conn-dot.spin   { animation: pulse 1s infinite; background: var(--blue); }
+
+    @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.3 } }
+
+    .updated-text { font-size: 12px; color: var(--dim); text-align: right; }
+    .next-text    { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    .btn-refresh {
+      padding: 6px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--cyan);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-refresh:hover { background: var(--accent); border-color: var(--blue); color: #fff; }
+    .btn-refresh:disabled { opacity: 0.4; cursor: default; }
+
+    /* ── Main layout ───────────────────────────────────────────────── */
+    main { max-width: 1500px; margin: 0 auto; padding: 20px 20px 48px; }
+
+    /* ── Loading / Error ───────────────────────────────────────────── */
+    #loading {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 16px;
+      height: calc(100vh - var(--header-h));
+      color: var(--dim); font-size: 15px;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--surface2);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Section titles ────────────────────────────────────────────── */
+    .section-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--dim);
+      margin-bottom: 10px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Cards ─────────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    /* ── Quick Stats Bar ───────────────────────────────────────────── */
+    #quick-stats {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      flex: 1; min-width: 140px;
+    }
+    .stat-label { font-size: 11px; color: var(--dim); white-space: nowrap; }
+    .stat-price { font-size: 14px; font-weight: 600; font-family: var(--font); }
+    .stat-chg   { font-size: 12px; font-family: var(--font); margin-left: auto; }
+
+    /* ── Mood Banner ───────────────────────────────────────────────── */
+    #mood-banner {
+      background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mood-main { font-size: 15px; font-weight: 600; color: var(--yellow); }
+    .mood-subs { display: flex; gap: 20px; flex-wrap: wrap; }
+    .mood-sub  { font-size: 13px; color: var(--dim); }
+    .mood-sub span { color: var(--text); }
+
+    /* ── Insights ──────────────────────────────────────────────────── */
+    #insights-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1100px) { #insights-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px)  { #insights-grid { grid-template-columns: 1fr; } }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s;
+    }
+    .insight-card:hover { border-color: var(--accent); }
+
+    .insight-top { display: flex; align-items: center; gap: 8px; }
+    .insight-rank {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--dim);
+      flex-shrink: 0;
+    }
+    .action-badge {
+      padding: 3px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-buy, .badge-accumulate { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .badge-trim, .badge-avoid     { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red);   }
+    .badge-watch                  { background: var(--yellow-bg); color: var(--yellow);border: 1px solid var(--yellow);}
+    .badge-hedge                  { background: rgba(121,192,255,0.10); color: var(--cyan); border: 1px solid var(--cyan); }
+    .badge-default                { background: var(--surface2); color: var(--dim); border: 1px solid var(--border); }
+
+    .insight-asset { font-size: 15px; font-weight: 700; font-family: var(--font); }
+    .insight-rationale { font-size: 12px; color: var(--dim); line-height: 1.6; flex: 1; }
+    .insight-horizon {
+      font-size: 11px; color: var(--muted);
+      display: flex; align-items: center; gap: 4px;
+      margin-top: auto;
+    }
+
+    /* ── Market Tables Grid ────────────────────────────────────────── */
+    #market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { #market-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { #market-grid { grid-template-columns: 1fr;     } }
+
+    .market-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font);
+      font-size: 12.5px;
+    }
+    .market-table tr { border-bottom: 1px solid var(--surface2); }
+    .market-table tr:last-child { border-bottom: none; }
+    .market-table tr:hover { background: rgba(255,255,255,0.02); }
+    .market-table td { padding: 5px 4px; }
+    .market-table .t-name { color: var(--dim); max-width: 130px; }
+    .market-table .t-price { text-align: right; color: var(--text); font-weight: 500; }
+    .market-table .t-chg   { text-align: right; min-width: 64px; }
+
+    /* ── Sectors full-width ────────────────────────────────────────── */
+    #sectors-card { margin-bottom: 16px; }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 900px) { .sector-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .sector-tile {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .sector-name  { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sector-price { font-size: 14px; font-weight: 600; font-family: var(--font); }
+    .sector-chg   { font-size: 12px; font-family: var(--font); }
+
+    /* ── ASX + Global watchlist ────────────────────────────────────── */
+    #watchlists {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { #watchlists { grid-template-columns: 1fr; } }
+
+    /* ── Bottom row: Sectors to watch + Risks + AU Focus ──────────── */
+    #bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 900px) { #bottom-row { grid-template-columns: 1fr; } }
+
+    .sectors-watch-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--surface2);
+    }
+    .sectors-watch-item:last-child { border-bottom: none; }
+    .sw-bias {
+      padding: 2px 8px; border-radius: 12px;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bias-bull { background: var(--green-bg); color: var(--green); }
+    .bias-bear { background: var(--red-bg);   color: var(--red);   }
+    .bias-neut { background: var(--yellow-bg);color: var(--yellow);}
+
+    .sw-name   { font-size: 13px; font-weight: 600; }
+    .sw-reason { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+    .risk-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--surface2);
+      font-size: 13px; color: var(--dim);
+      line-height: 1.5;
+    }
+    .risk-item:last-child { border-bottom: none; }
+    .risk-dot { color: var(--red); flex-shrink: 0; margin-top: 2px; }
+
+    .au-focus-text { font-size: 13px; color: var(--dim); line-height: 1.7; }
+
+    /* ── Colour helpers ────────────────────────────────────────────── */
+    .pos { color: var(--green); }
+    .neg { color: var(--red);   }
+    .neu { color: var(--dim);   }
+    .dim { color: var(--dim);   }
+
+    /* ── Footer ────────────────────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 24px;
+      font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ─────────────────────────────────────────────────────────── -->
+<header>
+  <div class="brand">
+    <span class="brand-icon">◈</span>
+    <div>
+      <div class="brand-title">Wealth Builder</div>
+      <div class="brand-sub">Daily Brief for Australian Investors</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="conn-badge">
+      <span class="conn-dot" id="conn-dot"></span>
+      <span id="conn-text">Connecting</span>
+    </div>
+    <div class="updated-text">
+      <div id="last-updated">—</div>
+      <div class="next-text" id="next-refresh">Next: 8:00 AEST daily</div>
+    </div>
+    <button class="btn-refresh" id="btn-refresh" onclick="manualRefresh()">↻ Refresh</button>
+  </div>
+</header>
+
+<!-- ── Main ───────────────────────────────────────────────────────────── -->
+<main>
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Fetching market data &amp; generating insights…</p>
+  </div>
+
+  <div id="dashboard" style="display:none">
+
+    <!-- Quick Stats Bar -->
+    <div id="quick-stats"></div>
+
+    <!-- Market Mood -->
+    <div id="mood-banner">
+      <div class="mood-main" id="mood-main">—</div>
+      <div class="mood-subs">
+        <div class="mood-sub">VIX: <span id="mood-vix">—</span></div>
+        <div class="mood-sub">AUD: <span id="mood-aud">—</span></div>
+      </div>
+    </div>
+
+    <!-- Actionable Insights -->
+    <div class="card" style="margin-bottom:16px; padding:18px 18px 14px">
+      <div class="section-title">Today's Actionable Insights</div>
+      <div id="insights-grid"></div>
+    </div>
+
+    <!-- Market Data 3-column grid -->
+    <div id="market-grid">
+      <div class="card" id="card-indices">
+        <div class="section-title">Global Indices</div>
+        <table class="market-table" id="tbl-indices"></table>
+      </div>
+      <div class="card" id="card-commodities">
+        <div class="section-title">Commodities</div>
+        <table class="market-table" id="tbl-commodities"></table>
+      </div>
+      <div class="card" id="card-fx">
+        <div class="section-title">FX — AUD Focus</div>
+        <table class="market-table" id="tbl-fx"></table>
+      </div>
+      <div class="card" id="card-bonds">
+        <div class="section-title">Bonds &amp; Yields</div>
+        <table class="market-table" id="tbl-bonds"></table>
+      </div>
+      <div class="card" id="card-crypto">
+        <div class="section-title">Crypto</div>
+        <table class="market-table" id="tbl-crypto"></table>
+      </div>
+      <div class="card" id="card-sentiment">
+        <div class="section-title">Sentiment</div>
+        <table class="market-table" id="tbl-sentiment"></table>
+      </div>
+    </div>
+
+    <!-- Sector ETFs -->
+    <div class="card" id="sectors-card" style="margin-bottom:16px">
+      <div class="section-title">Sector ETFs (US — Global Proxies)</div>
+      <div class="sector-grid" id="sector-tiles"></div>
+    </div>
+
+    <!-- ASX + Global Watchlists -->
+    <div id="watchlists">
+      <div class="card">
+        <div class="section-title">ASX Blue-Chips</div>
+        <table class="market-table" id="tbl-asx"></table>
+      </div>
+      <div class="card">
+        <div class="section-title">Global Watchlist</div>
+        <table class="market-table" id="tbl-global"></table>
+      </div>
+    </div>
+
+    <!-- Sectors to Watch + Key Risks + Australian Focus -->
+    <div id="bottom-row">
+      <div class="card">
+        <div class="section-title">Sectors to Watch</div>
+        <div id="sectors-watch"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Key Risks</div>
+        <div id="key-risks"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">🇦🇺 Australian Focus</div>
+        <p class="au-focus-text" id="au-focus">—</p>
+      </div>
+    </div>
+
+  </div><!-- #dashboard -->
+</main>
+
+<footer>
+  Data via Yahoo Finance · Insights via Claude AI · Refreshes automatically at 8:00 AEST
+</footer>
+
+<script>
+// ── Helpers ─────────────────────────────────────────────────────────────
+
+function fmtPrice(p, dec) {
+  if (p == null) return '—';
+  const d = dec ?? (p > 100 ? 2 : p > 1 ? 4 : 6);
+  return p.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function fmtChg(c) {
+  if (c == null) return '—';
+  return (c >= 0 ? '▲ +' : '▼ ') + Math.abs(c).toFixed(2) + '%';
+}
+
+function chgClass(c) {
+  if (c == null) return 'neu';
+  return c > 0 ? 'pos' : c < 0 ? 'neg' : 'neu';
+}
+
+function badgeClass(action) {
+  const a = (action || '').toLowerCase();
+  if (a === 'buy' || a === 'accumulate') return 'badge-buy';
+  if (a === 'trim' || a === 'avoid')     return 'badge-trim';
+  if (a === 'watch')                     return 'badge-watch';
+  if (a === 'hedge')                     return 'badge-hedge';
+  return 'badge-default';
+}
+
+function biasClass(bias) {
+  const b = (bias || '').toLowerCase();
+  if (b === 'bullish') return 'bias-bull';
+  if (b === 'bearish') return 'bias-bear';
+  return 'bias-neut';
+}
+
+function fmtTimestamp(ts) {
+  if (!ts) return '—';
+  try {
+    const d = new Date(ts);
+    return d.toLocaleString('en-AU', {
+      weekday: 'short', day: 'numeric', month: 'short',
+      hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+    });
+  } catch { return ts; }
+}
+
+// ── Market table builder ─────────────────────────────────────────────────
+
+function buildMarketRows(data, priceDec) {
+  return Object.entries(data).map(([label, d]) => {
+    const cc  = chgClass(d.change_pct);
+    const inv = label.includes('Yield') ? (d.change_pct != null ? (d.change_pct > 0 ? 'neg' : d.change_pct < 0 ? 'pos' : 'neu') : 'neu') : cc;
+    return `<tr>
+      <td class="t-name dim">${label}</td>
+      <td class="t-price">${fmtPrice(d.price, priceDec)}</td>
+      <td class="t-chg ${inv}">${fmtChg(d.change_pct)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function fillTable(id, data, priceDec) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = buildMarketRows(data, priceDec);
+}
+
+// ── Quick stats bar ──────────────────────────────────────────────────────
+
+const QUICK_PICKS = [
+  { key: 'indices',    label: 'ASX 200',        name: 'ASX 200'           },
+  { key: 'indices',    label: 'S&P 500',         name: 'S&P 500'           },
+  { key: 'fx',         label: 'AUD/USD',         name: 'AUD/USD'           },
+  { key: 'commodities',label: 'Gold',            name: 'Gold'              },
+  { key: 'commodities',label: 'Iron Ore',        name: 'Iron Ore'          },
+  { key: 'bonds',      label: 'US 10Y Yield',    name: 'US 10Y'            },
+  { key: 'crypto',     label: 'Bitcoin',         name: 'BTC'               },
+  { key: 'sentiment',  label: 'VIX (Fear Index)',name: 'VIX'               },
+];
+
+function renderQuickStats(md) {
+  const html = QUICK_PICKS.map(p => {
+    const d   = (md[p.key] || {})[p.label] || {};
+    const cc  = chgClass(d.change_pct);
+    const inv = p.key === 'bonds' ? (d.change_pct != null ? (d.change_pct > 0 ? 'neg' : 'pos') : 'neu') : cc;
+    return `<div class="stat-pill">
+      <div>
+        <div class="stat-label">${p.name}</div>
+        <div class="stat-price">${fmtPrice(d.price)}</div>
+      </div>
+      <div class="stat-chg ${inv}">${fmtChg(d.change_pct)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('quick-stats').innerHTML = html;
+}
+
+// ── Mood banner ──────────────────────────────────────────────────────────
+
+function renderMood(ins) {
+  if (!ins || ins.error) return;
+  document.getElementById('mood-main').textContent = ins.market_mood || '—';
+  document.getElementById('mood-vix').textContent  = ins.vix_comment || '—';
+  document.getElementById('mood-aud').textContent  = ins.aud_comment || '—';
+}
+
+// ── Actionable insights ──────────────────────────────────────────────────
+
+function renderInsights(ins) {
+  if (!ins || ins.error) {
+    document.getElementById('insights-grid').innerHTML =
+      `<p style="color:var(--dim);grid-column:1/-1">${ins?.error || 'No insights available.'}</p>`;
+    return;
+  }
+  const items = ins.actionable_insights || [];
+  const html = items.map(item => `
+    <div class="insight-card">
+      <div class="insight-top">
+        <div class="insight-rank">${item.rank}</div>
+        <span class="action-badge ${badgeClass(item.action)}">${item.action}</span>
+      </div>
+      <div class="insight-asset">${item.asset}</div>
+      <div class="insight-rationale">${item.rationale}</div>
+      <div class="insight-horizon dim">⏱ ${item.time_horizon}</div>
+    </div>
+  `).join('');
+  document.getElementById('insights-grid').innerHTML = html;
+}
+
+// ── Sector tiles ─────────────────────────────────────────────────────────
+
+function renderSectorTiles(sectors) {
+  const html = Object.entries(sectors).map(([label, d]) => {
+    const cc   = chgClass(d.change_pct);
+    const name = label.replace(/ \(.*\)/, '');
+    return `<div class="sector-tile">
+      <div class="sector-name dim">${name}</div>
+      <div class="sector-price">${fmtPrice(d.price)}</div>
+      <div class="sector-chg ${cc}">${fmtChg(d.change_pct)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('sector-tiles').innerHTML = html;
+}
+
+// ── Sectors to watch ─────────────────────────────────────────────────────
+
+function renderSectorsWatch(ins) {
+  if (!ins || ins.error) return;
+  const items = ins.sectors_to_watch || [];
+  const html = items.map(s => `
+    <div class="sectors-watch-item">
+      <span class="sw-bias ${biasClass(s.bias)}">${s.bias}</span>
+      <div>
+        <div class="sw-name">${s.sector}</div>
+        <div class="sw-reason dim">${s.reason}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('sectors-watch').innerHTML = html;
+}
+
+// ── Key risks ────────────────────────────────────────────────────────────
+
+function renderRisks(ins) {
+  if (!ins || ins.error) return;
+  const risks = ins.key_risks || [];
+  const html = risks.map(r => `
+    <div class="risk-item">
+      <span class="risk-dot">▸</span>${r}
+    </div>
+  `).join('');
+  document.getElementById('key-risks').innerHTML = html;
+}
+
+// ── Australian focus ─────────────────────────────────────────────────────
+
+function renderAUFocus(ins) {
+  if (!ins || ins.error) return;
+  document.getElementById('au-focus').textContent = ins.australian_focus || '—';
+}
+
+// ── Full render ──────────────────────────────────────────────────────────
+
+function renderDashboard(data) {
+  const md  = data.market_data || {};
+  const ins = data.insights    || {};
+
+  renderQuickStats(md);
+  renderMood(ins);
+  renderInsights(ins);
+
+  fillTable('tbl-indices',    md.indices    || {});
+  fillTable('tbl-commodities',md.commodities|| {});
+  fillTable('tbl-fx',         md.fx         || {}, 4);
+  fillTable('tbl-bonds',      md.bonds      || {}, 3);
+  fillTable('tbl-crypto',     md.crypto     || {});
+  fillTable('tbl-sentiment',  md.sentiment  || {});
+
+  renderSectorTiles(md.sectors || {});
+  fillTable('tbl-asx',    md.asx    || {});
+  fillTable('tbl-global', md.global || {});
+
+  renderSectorsWatch(ins);
+  renderRisks(ins);
+  renderAUFocus(ins);
+
+  document.getElementById('last-updated').textContent = 'Updated: ' + fmtTimestamp(data.timestamp);
+  document.getElementById('loading').style.display   = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+}
+
+// ── Header status helpers ────────────────────────────────────────────────
+
+function setConn(state) {
+  const dot  = document.getElementById('conn-dot');
+  const text = document.getElementById('conn-text');
+  const btn  = document.getElementById('btn-refresh');
+  dot.className = 'conn-dot';
+  if (state === 'live')       { dot.classList.add('live');  text.textContent = 'Live';         btn.disabled = false; }
+  else if (state === 'sync')  { dot.classList.add('spin');  text.textContent = 'Refreshing…';  btn.disabled = true;  }
+  else if (state === 'error') { dot.classList.add('error'); text.textContent = 'Error';        btn.disabled = false; }
+  else                        { dot.classList.add('warn');  text.textContent = 'Reconnecting'; btn.disabled = false; }
+}
+
+function handleStatus(status) {
+  if (!status) return;
+  if (status.state === 'refreshing') setConn('sync');
+  else if (status.state === 'error') { setConn('error'); console.warn('Server error:', status.error); }
+  else setConn('live');
+  if (status.last_updated) {
+    document.getElementById('last-updated').textContent = 'Updated: ' + fmtTimestamp(status.last_updated);
+  }
+}
+
+// ── WebSocket ────────────────────────────────────────────────────────────
+
+let _ws     = null;
+let _wsOk   = false;
+let _wsTimer= null;
+
+function connectWS() {
+  clearTimeout(_wsTimer);
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  _ws = new WebSocket(`${proto}://${location.host}/ws`);
+
+  _ws.onopen = () => { _wsOk = true; setConn('live'); };
+
+  _ws.onmessage = e => {
+    try {
+      const msg = JSON.parse(e.data);
+      if (msg.type === 'update') renderDashboard(msg);
+      else if (msg.type === 'status') handleStatus(msg.status);
+    } catch(err) { console.error('WS parse error', err); }
+  };
+
+  _ws.onclose = () => {
+    _wsOk = false;
+    setConn('reconnecting');
+    _wsTimer = setTimeout(connectWS, 4000);
+  };
+
+  _ws.onerror = () => { _ws.close(); };
+}
+
+// ── Manual refresh ───────────────────────────────────────────────────────
+
+async function manualRefresh() {
+  setConn('sync');
+  try {
+    await fetch('/api/refresh', { method: 'POST' });
+  } catch(e) { setConn('error'); }
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────
+
+async function init() {
+  connectWS();
+  try {
+    const res  = await fetch('/api/latest');
+    const data = await res.json();
+    if (data.market_data) renderDashboard(data);
+    else if (data.type !== 'no_data') {
+      document.getElementById('loading').querySelector('p').textContent =
+        'Waiting for first data fetch…';
+    }
+    // Sync status
+    const sr  = await fetch('/api/status');
+    const st  = await sr.json();
+    handleStatus(st);
+  } catch(e) {
+    document.getElementById('loading').querySelector('p').textContent =
+      'Could not connect to server.';
+  }
+}
+
+init();
+</script>
+
+</body>
+</html>
